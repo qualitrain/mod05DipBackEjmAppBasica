@@ -33,28 +33,28 @@ public class PersonasController {
     }
 
     @GetMapping("/personas")
-    public String consulta(Model model) {
-        log.debug("PersonasController.consulta() Hilo[" + Thread.currentThread().threadId() + "]");
+    public String consulta(Model model,HttpServletRequest req) {
+        log.debug("PersonasController.consulta() Hilo[" + Thread.currentThread().threadId() + "], peticion " + req.getAttribute("nRequest"));
         return "consulta";
     }
 
     @GetMapping("/personas/consulta")
-    public String consultaBack(Model model) {
-        log.debug("PersonasController.consultaBack() Hilo[" + Thread.currentThread().threadId() + "]");
+    public String consultaBack(Model model,HttpServletRequest req) {
+        log.debug("PersonasController.consultaBack() Hilo[" + Thread.currentThread().threadId() + "], peticion " + req.getAttribute("nRequest"));
         return "consulta";
     }
 
     @GetMapping("/personas/todas")
-    public String listarTodas(Model model) {
-        log.debug("PersonasController.listarTodas() Hilo[" + Thread.currentThread().threadId() + "]");
+    public String listarTodas(Model model,HttpServletRequest req) {
+        log.debug("PersonasController.listarTodas() Hilo[" + Thread.currentThread().threadId() + "], peticion " + req.getAttribute("nRequest"));
         List<Persona> personas = gestorPersonas.getPersonasTodas();
         model.addAttribute("personas", personas);
         return "lista";
     }
 
     @GetMapping("/personas/{id}")
-    public String obtenerPorId(@PathVariable int id, Model model) {
-        log.debug("PersonasController.obtenerPorId() Hilo[" + Thread.currentThread().threadId() + "]");
+    public String obtenerPorId(@PathVariable int id, Model model, HttpServletRequest req) {
+        log.debug("PersonasController.obtenerPorId() Hilo[" + Thread.currentThread().threadId() + "], peticion " + req.getAttribute("nRequest"));
         Persona persona = gestorPersonas.getPersona(id);
         if (persona == null) {
             model.addAttribute("mensaje", "No existe una persona con ese ID");
@@ -65,8 +65,8 @@ public class PersonasController {
     }
 
     @PostMapping("/personas")
-    public String postPersonas() {
-        log.debug("PersonasController.postPersonas() Hilo[" + Thread.currentThread().threadId() + "]");
+    public String postPersonas(HttpServletRequest req) {
+        log.debug("PersonasController.postPersonas() Hilo[" + Thread.currentThread().threadId() + "], peticion " + req.getAttribute("nRequest"));
 
         return "redirect:/personas";
     }
