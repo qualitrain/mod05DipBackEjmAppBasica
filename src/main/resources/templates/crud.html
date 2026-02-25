@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Personas - Servidor</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <div class="section">
+        <h2>📝 Formulario de Persona</h2>
+
+        <form method="post" th:action="@{/personas}" id="personaForm">
+            <div class="form-group">
+                <label for="idPersona">ID Persona:</label>
+                <input type="number" id="idPersona" name="idPersona" min="1"
+                       placeholder="Ingrese el id de la persona"
+                       th:value="${persona.idPersona}">
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Ingrese el nombre (máx. 40 caracteres)"
+                       th:value="${persona.nombre}">
+            </div>
+
+            <div class="form-group">
+                <label for="direccion">Dirección</label>
+                <input type="text" id="direccion" name="direccion"
+                       maxlength="45"
+                       placeholder="Ingrese la dirección (máx. 45 caracteres)"
+                       th:value="${persona.direccion}">
+            </div>
+
+            <div class="form-group">
+                <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                <input type="date" id="fechaNacimiento" name="fechaNacimiento"
+                       th:value="${persona.fechaNacimiento}">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-update" name="accion" value="update">Actualizar Persona</button>
+                <button type="submit" class="btn-delete" name="accion" value="delete">Eliminar Persona</button>
+                <button type="button" class="btn-clear" onclick="clearForm()">Limpiar Formulario</button>
+                <a th:href="@{/personas}" class="btn-back" style="text-decoration: none; display: inline-block; padding: 10px 20px;">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function clearForm() {
+        document.getElementById('personaForm').reset();
+        document.getElementById('idPersona').value = '';
+        document.getElementById('nombre').value = '';
+        document.getElementById('direccion').value = '';
+        document.getElementById('fechaNacimiento').value = '';
+    }
+</script>
+</body>
+</html>

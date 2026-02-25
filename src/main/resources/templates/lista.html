@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Personas - Servidor</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <div class="section">
+        <h2>👥 Lista de Personas Registradas</h2>
+
+        <table id="personasTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Fecha Nacimiento</th>
+                <th class="actions-cell">Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="personaI : ${personas}">
+                <td th:text="${personaI.idPersona}">ID</td>
+                <td th:text="${personaI.nombre}">Nombre</td>
+                <td th:text="${personaI.direccion}">Dirección</td>
+                <td th:text="${personaI.fechaNacimiento}">Fecha</td>
+                <td class="actions-cell">
+                    <a th:href="@{/personas/{id}(id=${personaI.idPersona})}" class="btn-select">Consultar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <a th:href="@{/personas}" class="btn btn-back" style="text-decoration: none; display: inline-block; padding: 10px 20px;">Regresar</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
