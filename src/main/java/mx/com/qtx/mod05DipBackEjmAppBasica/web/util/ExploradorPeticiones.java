@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class ExploradorPeticiones {
     private static Logger log = LoggerFactory.getLogger(ExploradorPeticiones.class);
@@ -128,5 +129,14 @@ public class ExploradorPeticiones {
             nAttribs++;
         }
         return nAttribs;
+    }
+
+    public static String getNomsAtributos(HttpServletRequest req){
+        Enumeration<String> nomsAttr = req.getAttributeNames();
+        List<String> lstNomsAttrs = new ArrayList<>();
+        while(nomsAttr.hasMoreElements()){
+            lstNomsAttrs.add(nomsAttr.nextElement());
+        }
+        return lstNomsAttrs.stream().collect(Collectors.joining(","));
     }
 }

@@ -32,6 +32,7 @@ public class EscuchaPeticiones implements ServletRequestListener, ServletRequest
         log.debug("EscuchaPeticiones.requestInitialized " + descripcionPeticion
                 + " Hilo [" + Thread.currentThread().threadId() + "]");
         if(nRequest == 1L){
+            log.debug("clase que implementa HttpServletRequest:" + req.getClass().getName());
             ExploradorPeticiones.mostrarServletsRegistrados(sre.getServletContext());
             ExploradorPeticiones.mostrarFiltrosRegistrados(sre.getServletContext());
         }
